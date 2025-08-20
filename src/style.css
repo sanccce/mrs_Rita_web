@@ -1,0 +1,218 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap");
+
+/*REST STYLES*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style-type: none;
+}
+:root {
+  --BGCOLOR: #333;
+  --COLOR: whitesmoke;
+  --BGCOLORFORFOOTERHEADER: #1e293b;
+  --NAVBGCOLOR: #fff;
+}
+
+/* General styles*/
+body {
+  min-height: 100vh;
+  font-family: "Nunito", sans-serif;
+  background-color: var(--BGCOLOR);
+  background-image: radial-gradient(whitesmoke, #475569);
+  display: flex;
+  flex-direction: column;
+}
+.header-section {
+  display: flex;
+  flex-direction: column;
+}
+.header-section p {
+  font-size: smaller;
+}
+
+header,
+footer {
+  position: sticky;
+  background-color: var(--BGCOLORFORFOOTERHEADER);
+  color: var(--COLOR);
+  text-align: center;
+}
+header {
+  top: 0;
+}
+.header-small-title {
+  color: purple;
+}
+nav {
+  background-color: var(--NAVBGCOLOR);
+  color: black;
+  padding: 0.5rem;
+  font-weight: bolder;
+  display: flex;
+  justify-content: space-evenly;
+}
+nav ul {
+  display: flex;
+  list-style-type: none;
+}
+nav li {
+  padding: 0.25rem;
+}
+
+nav a {
+  display: block;
+  text-align: center;
+  margin-left: 1rem;
+}
+nav a:hover,
+nav a:focus {
+  transform: scale(1.2);
+  transition: all 0.3s;
+}
+nav a,
+nav a:visited {
+  color: #000;
+}
+nav a:hover,
+nav a:focus {
+  color: hsla(0, 0%, 20%, 0.6);
+}
+nav a:active {
+  color: blue;
+}
+
+main {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  padding: 1.2rem;
+
+  background-color: white;
+  outline-offset: 4px;
+}
+.card {
+  scroll-margin-top: 8rem;
+  width: min(100%, 250px);
+  background-color: #cbd5e1;
+  border: 2px solid #000;
+  border-radius: 15px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.card figure {
+  display: flex;
+  flex-flow: column nowrap;
+}
+.card img {
+  border: 5px double #333;
+  border-radius: 30px;
+}
+.card figcaption {
+  font-size: 0.25rem;
+  margin: 0.25rem;
+  text-align: center;
+  padding: 3px;
+  font: italic smaller sans-serif;
+}
+.about {
+  color: whitesmoke;
+  font-weight: bold;
+  border: 2px double transparent;
+  padding: 0.25rem;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+}
+.contact {
+  color: whitesmoke;
+  font-weight: bold;
+  border: 2px double transparent;
+  padding: 0.25rem;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+}
+
+/* mobile scree */
+@media screen and (min-width: 576px) {
+  main {
+    justify-content: center;
+    flex-grow: row wrap;
+    padding: 1rem;
+  }
+  .card {
+    width: min(100%, 400px);
+  }
+  nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+  }
+}
+/*ipad screen*/
+@media screen and (min-width: 768px) {
+  nav {
+    display: none;
+  }
+  .card {
+    width: min(100, 325px);
+  }
+  .card p {
+    margin-top: 1rem;
+  }
+}
+
+/* large screen laptops*/
+@media screen and (min-width: 992px) {
+  .card {
+    width: min(100%, 400px);
+  }
+  nav {
+    display: none;
+  }
+}
+/* extral large scree tv*/
+@media screen and (min-width: 1200px) {
+  .card {
+    width: min(calc(33% - 1rem), 500px);
+  }
+  nav {
+    display: none;
+  }
+}
+/* mobile device lamndscape*/
+@media screen and (max-height: 425px) and(min-aspect-ratio:7/4) {
+  h1 {
+    font-size: 1.5rem;
+  }
+  nav {
+    display: none;
+  }
+  main {
+    flex-flow: row nowrap;
+    justify-content: space-evenly;
+    align-items: stretch;
+  }
+  .card {
+    width: min(calc(33% - 0.25rem), 200px);
+  }
+  .card figcaption,
+  .card p {
+    font: 1.25rem;
+  }
+}
+footer {
+  bottom: 0;
+  color: darkgray;
+}
